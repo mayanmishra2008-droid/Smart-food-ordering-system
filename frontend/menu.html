@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Food — SmartBite | Smart Food Ordering and Route Optimization System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .pills-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .cat-pill {
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .cat-pill:hover {
+      border-color: var(--border-warm);
+      color: var(--text-primary);
+    }
+    .cat-pill.active {
+      background: var(--accent-gradient);
+      color: #140e09;
+      border-color: transparent;
+    }
+    .filter-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      margin-bottom: 20px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr auto 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+    .veg-toggle {
+      display: inline-flex;
+      background: rgba(12, 9, 7, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 4px;
+      gap: 4px;
+    }
+    .veg-btn {
+      padding: 7px 12px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .veg-btn.active {
+      background: var(--accent-gradient);
+      color: #140e09;
+    }
+    .slider-row {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .range-wrap {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 260px;
+    }
+    input[type="range"] {
+      flex: 1;
+      accent-color: var(--accent-orange);
+      cursor: pointer;
+    }
+    @media (max-width: 960px) {
+      .filter-panel {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    @media (max-width: 600px) {
+      .filter-panel {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div id="navbar-mount"></div>
+
+    <main class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Explore Culinary Menu</div>
+            <h1 class="section-title">Freshly Prepared Dishes in Haldwani</h1>
+          </div>
+          <span class="dsa-tag" id="showing-count">Showing 0 dishes</span>
+        </div>
+
+        <div class="dsa-banner">
+          <span>
+            <strong>DSA used here:</strong>
+            Text search uses <strong>Linear Search</strong> O(N), max-price slider uses <strong>Binary Search</strong> O(log N) on the price-sorted list, and sorting uses <strong>Merge Sort</strong> O(N log N).
+          </span>
+          <span class="dsa-tag" id="active-dsa-label">List + Merge Sort</span>
+        </div>
+
+        <!-- Category Pills -->
+        <div class="pills-bar" id="menu-category-pills"></div>
+
+        <!-- Filter Bar -->
+        <div class="filter-panel">
+          <input class="input" type="text" id="menu-search-input" placeholder="Search dish, cuisine, or restaurant..." />
+          <select class="select" id="menu-restaurant-select">
+            <option value="">All Haldwani Restaurants</option>
+          </select>
+          <div class="veg-toggle" id="veg-toggle-group">
+            <button class="veg-btn active" type="button" data-veg="all">All</button>
+            <button class="veg-btn" type="button" data-veg="veg">Veg</button>
+            <button class="veg-btn" type="button" data-veg="nonveg">Non-Veg</button>
+          </div>
+          <select class="select" id="menu-sort-select">
+            <option value="rating_desc">Sort: Top Rated</option>
+            <option value="price_asc">Price: Low to High (Merge Sort)</option>
+            <option value="price_desc">Price: High to Low (Merge Sort)</option>
+            <option value="prep_asc">Prep Time: Fastest First</option>
+          </select>
+
+          <div class="slider-row">
+            <div class="range-wrap">
+              <label for="max-price-slider" style="font-size: 0.9rem; font-weight: 600; white-space: nowrap;">
+                Max Price (Binary Search): <span style="color: var(--accent-gold);" id="max-price-val">₹500</span>
+              </label>
+              <input type="range" id="max-price-slider" min="80" max="500" step="10" value="500" />
+            </div>
+            <button class="btn btn-secondary btn-sm" id="reset-filters-btn" type="button">Reset Filters</button>
+          </div>
+        </div>
+
+        <!-- Food Cards Grid -->
+        <div class="food-grid" id="menu-food-grid"></div>
+      </div>
+    </main>
+
+    <div id="footer-mount"></div>
+  </div>
+
+  <script type="module" src="/js/menu.js"></script>
+</body>
+</html>

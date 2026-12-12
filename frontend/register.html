@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register — SmartBite | Smart Food Ordering and Route Optimization System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .auth-wrap {
+      max-width: 470px;
+      margin: 34px auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div id="navbar-mount"></div>
+
+    <main class="section">
+      <div class="container">
+        <div class="card auth-wrap">
+          <div class="section-kicker">Join SmartBite</div>
+          <h1 style="font-size: 1.75rem; margin-bottom: 6px;">Create Customer Account</h1>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">
+            Passwords are secured with bcrypt hashing and authenticated via signed JWT tokens.
+          </p>
+
+          <form id="register-form">
+            <div class="form-group">
+              <label class="form-label" for="reg-name">Full Name</label>
+              <input class="input" id="reg-name" type="text" required minlength="2" placeholder="e.g. Priya Bisht" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-email">Email Address</label>
+              <input class="input" id="reg-email" type="email" required placeholder="priya@example.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-phone">Phone Number</label>
+              <input class="input" id="reg-phone" type="tel" required minlength="10" placeholder="9876543210" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-password">Password (min 6 characters)</label>
+              <input class="input" id="reg-password" type="password" required minlength="6" placeholder="Create a strong password" />
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 8px;" id="reg-submit-btn" type="submit">
+              Create Account →
+            </button>
+          </form>
+
+          <p style="text-align: center; margin-top: 18px; font-size: 0.9rem; color: var(--text-secondary);">
+            Already have an account? <a href="/login.html" style="color: var(--accent-orange); font-weight: 600;">Sign In</a>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <div id="footer-mount"></div>
+  </div>
+
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>

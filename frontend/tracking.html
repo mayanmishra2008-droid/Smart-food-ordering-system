@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Order — SmartBite | Smart Food Ordering and Route Optimization System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .track-search-bar {
+      display: flex;
+      gap: 10px;
+      max-width: 620px;
+      margin-bottom: 14px;
+    }
+    .recent-chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .recent-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.82rem;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .recent-chip:hover {
+      border-color: var(--border-warm);
+      color: var(--accent-gold);
+    }
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin: 24px 0;
+    }
+    .step-node {
+      background: rgba(16, 12, 9, 0.88);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+      position: relative;
+      transition: var(--transition);
+    }
+    .step-node.done {
+      border-color: var(--veg-green);
+      background: rgba(34, 197, 94, 0.1);
+    }
+    .step-node.current {
+      border-color: var(--accent-orange);
+      background: rgba(249, 115, 22, 0.16);
+      box-shadow: 0 0 22px rgba(249, 115, 22, 0.22);
+    }
+    .step-circle {
+      width: 32px;
+      height: 32px;
+      margin: 0 auto 8px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-muted);
+    }
+    .step-node.done .step-circle {
+      background: var(--veg-green);
+      color: #0b0907;
+    }
+    .step-node.current .step-circle {
+      background: var(--accent-gradient);
+      color: #0b0907;
+    }
+    .track-details-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .timeline {
+        grid-template-columns: 1fr;
+      }
+      .track-details-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div id="navbar-mount"></div>
+
+    <main class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Real-Time Progress</div>
+            <h1 class="section-title">Live Order Tracking</h1>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="refresh-track-btn" type="button">↻ Refresh Status</button>
+        </div>
+
+        <div class="dsa-banner">
+          <span>
+            <strong>DSA used here:</strong>
+            Orders are indexed in a <strong>HashMap</strong> for O(1) lookup by Order ID (e.g. <code>SB-1001</code>) and display the saved <strong>Dijkstra</strong> shortest Haldwani delivery path.
+          </span>
+        </div>
+
+        <form class="track-search-bar" id="track-search-form">
+          <input class="input" id="track-order-input" type="text" placeholder="Enter Order ID (e.g. SB-1001)..." required />
+          <button class="btn btn-primary" type="submit">Track Order</button>
+        </form>
+
+        <div class="recent-chips" id="recent-order-chips"></div>
+
+        <div id="track-result-container" style="display: none;">
+          <div class="card" style="margin-bottom: 22px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+              <div>
+                <h2 style="font-size: 1.4rem;" id="tr-code">SB-1001</h2>
+                <div style="color: var(--text-secondary); font-size: 0.9rem;" id="tr-subtitle"></div>
+              </div>
+              <span class="status-badge" id="tr-status-badge">Order Placed</span>
+            </div>
+
+            <div class="timeline" id="tr-timeline"></div>
+          </div>
+
+          <div class="track-details-grid">
+            <div class="card">
+              <h3 style="margin-bottom: 14px;">Order &amp; Delivery Summary</h3>
+              <div id="tr-items-list" style="margin-bottom: 14px;"></div>
+              <div style="border-top: 1px solid var(--border-subtle); padding-top: 12px; font-size: 0.9rem; color: var(--text-secondary);" id="tr-meta-box"></div>
+            </div>
+
+            <div class="card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+                <h3>Dijkstra Optimal Route (Haldwani)</h3>
+                <span class="dsa-tag" id="tr-route-stats">— km • — min ETA</span>
+              </div>
+              <div class="map-frame" id="track-map" style="height: 360px;"></div>
+              <div id="tr-route-path" style="margin-top: 12px; font-size: 0.86rem; color: var(--text-secondary);"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <div id="footer-mount"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="/js/tracking.js"></script>
+</body>
+</html>

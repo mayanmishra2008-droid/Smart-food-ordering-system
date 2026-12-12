@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Delivery Route Optimizer — SmartBite | Smart Food Ordering and Route Optimization System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .controls-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 14px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+    .optimizer-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 0.85fr;
+      gap: 22px;
+      align-items: start;
+    }
+    .segment-item {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(17, 13, 10, 0.85);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .legend-row {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+    .legend-dot {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    @media (max-width: 920px) {
+      .controls-bar,
+      .optimizer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div id="navbar-mount"></div>
+
+    <main class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Dijkstra + Custom MinHeap Engine</div>
+            <h1 class="section-title">Smart Delivery Route Optimizer</h1>
+          </div>
+          <span class="dsa-tag">Haldwani, Uttarakhand (29.22° N, 79.51° E)</span>
+        </div>
+
+        <div class="dsa-banner">
+          <span>
+            <strong>DSA used here:</strong>
+            Models Haldwani's 16 road nodes (5 restaurant hubs, 5 junctions, 6 customer zones) as a <strong>Weighted Adjacency-List Graph</strong> and finds the shortest delivery route via <strong>Dijkstra's Algorithm</strong> backed by a custom <strong>MinHeap</strong> in O((V + E) log V).
+          </span>
+        </div>
+
+        <div class="card" style="margin-bottom: 22px;">
+          <div class="controls-bar">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="opt-restaurant">1. Select Restaurant (Start Vertex)</label>
+              <select class="select" id="opt-restaurant"></select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="opt-zone">2. Select Customer Zone (Destination)</label>
+              <select class="select" id="opt-zone"></select>
+            </div>
+            <button class="btn btn-primary" id="find-route-btn" type="button">Find Shortest Route →</button>
+          </div>
+        </div>
+
+        <div class="optimizer-grid">
+          <div class="card" style="padding: 16px;">
+            <div class="map-frame" id="delivery-map"></div>
+            <div class="legend-row">
+              <span><span class="legend-dot" style="background: #f97316;"></span>Restaurant Hub (R1–R5)</span>
+              <span><span class="legend-dot" style="background: #fbbf24;"></span>Road Junction (J1–J5)</span>
+              <span><span class="legend-dot" style="background: #22c55e;"></span>Customer Zone (C1–C6)</span>
+              <span><span class="legend-dot" style="background: #f97316; border-radius: 2px;"></span>Highlighted Shortest Path</span>
+            </div>
+          </div>
+
+          <aside class="card">
+            <h3 style="margin-bottom: 14px;">Shortest Route Breakdown</h3>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px;">
+              <div style="background: rgba(249,115,22,0.12); border: 1px solid var(--border-warm); padding: 12px; border-radius: 12px;">
+                <div style="font-size: 0.76rem; color: var(--text-secondary);">Total Distance</div>
+                <div style="font-size: 1.35rem; font-weight: 800; color: var(--accent-gold);" id="res-distance">— km</div>
+              </div>
+              <div style="background: rgba(34,197,94,0.12); border: 1px solid rgba(34,197,94,0.3); padding: 12px; border-radius: 12px;">
+                <div style="font-size: 0.76rem; color: var(--text-secondary);">Estimated ETA</div>
+                <div style="font-size: 1.35rem; font-weight: 800; color: #86efac;" id="res-eta">— min</div>
+              </div>
+            </div>
+
+            <div style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 12px;" id="res-path-summary">
+              Select a restaurant and customer zone, then click Find Shortest Route.
+            </div>
+            <div id="res-segments"></div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <div id="footer-mount"></div>
+  </div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script type="module" src="/js/delivery.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Cart — SmartBite | Smart Food Ordering and Route Optimization System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .cart-layout {
+      display: grid;
+      grid-template-columns: 1.45fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .cart-item {
+      display: grid;
+      grid-template-columns: 82px 1fr auto auto;
+      gap: 16px;
+      align-items: center;
+      padding: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+    .cart-item img {
+      width: 82px;
+      height: 82px;
+      border-radius: 12px;
+      object-fit: cover;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 0.94rem;
+      color: var(--text-secondary);
+    }
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 14px;
+      margin-top: 14px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+    @media (max-width: 860px) {
+      .cart-layout {
+        grid-template-columns: 1fr;
+      }
+      .cart-item {
+        grid-template-columns: 68px 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div id="navbar-mount"></div>
+
+    <main class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Review Order</div>
+            <h1 class="section-title">Shopping Cart</h1>
+          </div>
+          <button class="btn btn-secondary btn-sm" id="clear-cart-btn" type="button">Clear Cart</button>
+        </div>
+
+        <div class="dsa-banner">
+          <span>
+            <strong>DSA used here:</strong>
+            Cart line items are managed as an ordered <strong>List</strong> with O(N) subtotal aggregation and synced to the PostgreSQL <code>cart</code> table when signed in.
+          </span>
+        </div>
+
+        <div class="cart-layout">
+          <div id="cart-items-list"></div>
+
+          <aside class="card" id="cart-summary-card">
+            <h3 style="font-size: 1.2rem; margin-bottom: 16px;">Order Summary</h3>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <strong id="cart-subtotal">₹0</strong>
+            </div>
+            <div class="summary-row">
+              <span>Delivery Charges</span>
+              <strong id="cart-delivery">₹0</strong>
+            </div>
+            <div style="font-size: 0.8rem; color: var(--accent-gold); margin-bottom: 10px;" id="cart-free-note">
+              Free delivery on orders ₹499 and above.
+            </div>
+            <div class="summary-total">
+              <span>Final Payable</span>
+              <span style="color: var(--accent-orange);" id="cart-total">₹0</span>
+            </div>
+            <a class="btn btn-primary" style="width: 100%; margin-top: 18px;" id="proceed-checkout-btn" href="/checkout.html">
+              Proceed to Checkout →
+            </a>
+            <a class="btn btn-secondary" style="width: 100%; margin-top: 10px;" href="/menu.html">
+              Add More Dishes
+            </a>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <div id="footer-mount"></div>
+  </div>
+
+  <script type="module" src="/js/cart.js"></script>
+</body>
+</html>

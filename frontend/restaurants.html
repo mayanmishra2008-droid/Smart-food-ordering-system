@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haldwani Restaurants — SmartBite | Smart Food Ordering and Route Optimization System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .restaurant-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+    .restaurant-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+    }
+    .restaurant-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-warm);
+    }
+    .restaurant-thumb {
+      height: 180px;
+      position: relative;
+      overflow: hidden;
+    }
+    .restaurant-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .restaurant-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div id="navbar-mount"></div>
+
+    <main class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <div class="section-kicker">Haldwani Partner Kitchens</div>
+            <h1 class="section-title">Explore Local Restaurants</h1>
+          </div>
+          <span class="dsa-tag" id="rest-count-badge">12 Restaurants</span>
+        </div>
+
+        <div class="dsa-banner">
+          <span>
+            <strong>DSA used here:</strong>
+            Restaurants are sorted by rating using <strong>Merge Sort</strong> O(N log N) and filtered by name/cuisine/locality via <strong>Linear Search</strong> O(N).
+          </span>
+          <span class="dsa-tag" id="rest-dsa-tag">Merge Sort + Linear Search</span>
+        </div>
+
+        <div style="max-width: 520px; margin-bottom: 24px;">
+          <input class="input" type="text" id="rest-search-input" placeholder="Search by restaurant name, cuisine, or Haldwani locality (e.g. Tikonia, Mukhani)..." />
+        </div>
+
+        <div class="restaurant-grid" id="restaurants-grid"></div>
+      </div>
+    </main>
+
+    <div id="footer-mount"></div>
+  </div>
+
+  <script type="module" src="/js/restaurants.js"></script>
+</body>
+</html>

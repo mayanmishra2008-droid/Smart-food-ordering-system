@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — SmartBite | Smart Food Ordering and Route Optimization System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .stat-value {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent-gold);
+      margin-top: 4px;
+    }
+    .admin-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .tab-btn {
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent-gradient);
+      color: #140e09;
+      border-color: transparent;
+    }
+    .queue-chain {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+    }
+    .queue-node-card {
+      min-width: 220px;
+      background: rgba(16, 12, 9, 0.9);
+      border: 1px solid var(--border-warm);
+      border-radius: 14px;
+      padding: 14px;
+      flex-shrink: 0;
+    }
+    .table-wrap {
+      overflow-x: auto;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+    th,
+    td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: top;
+    }
+    th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+    }
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 720px) {
+      .form-grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div id="navbar-mount"></div>
+
+    <main class="section">
+      <div class="container">
+        <!-- Admin Login Gate (shown when not authenticated as admin) -->
+        <div id="admin-login-gate" class="card" style="max-width: 460px; margin: 36px auto; display: none;">
+          <div class="section-kicker">Restricted Area</div>
+          <h1 style="font-size: 1.65rem; margin-bottom: 8px;">Administrator Sign In</h1>
+          <p style="color: var(--text-secondary); font-size: 0.88rem; margin-bottom: 18px;">
+            Sign in with your administrator credentials configured via environment variables to manage Haldwani orders, FIFO order queue, dishes, and categories.
+          </p>
+          <form id="admin-login-form">
+            <div class="form-group">
+              <label class="form-label" for="admin-email">Admin Email</label>
+              <input class="input" id="admin-email" type="email" required placeholder="Enter admin email" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="admin-password">Password</label>
+              <input class="input" id="admin-password" type="password" required placeholder="Enter admin password" />
+            </div>
+            <button class="btn btn-primary" style="width: 100%;" type="submit">Sign In to Admin →</button>
+          </form>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="admin-dashboard" style="display: none;">
+          <div class="section-header">
+            <div>
+              <div class="section-kicker">Operations Center</div>
+              <h1 class="section-title">SmartBite Admin Dashboard</h1>
+            </div>
+            <button class="btn btn-secondary btn-sm" id="admin-refresh-btn" type="button">↻ Refresh Data</button>
+          </div>
+
+          <div class="dsa-banner">
+            <span>
+              <strong>DSA Telemetry:</strong>
+              Incoming orders are enqueued automatically into a <strong>FIFO Linked-List Queue</strong> (Head → Tail). Clicking <strong>Process Next (Dequeue)</strong> pops the oldest order in O(1) and confirms it.
+            </span>
+            <span class="dsa-tag" id="admin-dsa-telemetry">Loading DSA stats...</span>
+          </div>
+
+          <div class="stats-grid" id="admin-stats-grid"></div>
+
+          <!-- Live FIFO Order Queue -->
+          <section class="card" style="margin-bottom: 24px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
+              <div>
+                <h2 style="font-size: 1.2rem;">Live Order Queue (FIFO Linked List)</h2>
+                <p style="color: var(--text-secondary); font-size: 0.84rem;">
+                  New orders from Checkout enqueue at the tail automatically; "Process Next" dequeues from the head.
+                </p>
+              </div>
+              <button class="btn btn-primary" id="dequeue-next-btn" type="button">Process Next (Dequeue) →</button>
+            </div>
+            <div class="queue-chain" id="admin-queue-list"></div>
+          </section>
+
+          <div class="admin-tabs">
+            <button class="tab-btn active" type="button" data-tab="orders">All Orders</button>
+            <button class="tab-btn" type="button" data-tab="foods">Manage Food Items</button>
+            <button class="tab-btn" type="button" data-tab="categories">Manage Categories</button>
+          </div>
+
+          <!-- Tab: Orders -->
+          <section class="card tab-panel" id="tab-orders">
+            <h3 style="margin-bottom: 14px;">Customer Orders &amp; Status Control</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer &amp; Address</th>
+                    <th>Restaurant &amp; Route</th>
+                    <th>Items &amp; Total</th>
+                    <th>Payment</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-orders-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Tab: Food Items -->
+          <section class="card tab-panel" id="tab-foods" style="display: none;">
+            <h3 style="margin-bottom: 14px;" id="food-form-heading">Add New Food Item</h3>
+            <form id="admin-food-form" style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);">
+              <input type="hidden" id="edit-food-id" value="" />
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="food-name">Dish Name</label>
+                  <input class="input" id="food-name" type="text" required minlength="2" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="food-price">Price (₹)</label>
+                  <input class="input" id="food-price" type="number" step="1" min="10" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="food-restaurant">Restaurant</label>
+                  <select class="select" id="food-restaurant" required></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="food-category">Category</label>
+                  <select class="select" id="food-category" required></select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="food-prep">Prep Time (min)</label>
+                  <input class="input" id="food-prep" type="number" min="5" max="120" value="15" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="food-veg">Dietary Type</label>
+                  <select class="select" id="food-veg">
+                    <option value="true">Vegetarian</option>
+                    <option value="false">Non-Vegetarian</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="food-desc">Description</label>
+                <input class="input" id="food-desc" type="text" required placeholder="Short dish description..." />
+              </div>
+              <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+                <label style="display: inline-flex; align-items: center; gap: 6px; font-size: 0.88rem;">
+                  <input type="checkbox" id="food-bestseller" /> Bestseller
+                </label>
+                <button class="btn btn-primary btn-sm" type="submit" id="food-save-btn">Add Food Item</button>
+                <button class="btn btn-secondary btn-sm" type="button" id="food-cancel-edit" style="display: none;">Cancel Edit</button>
+              </div>
+            </form>
+
+            <h3 style="margin-bottom: 12px;">Existing Menu Dishes</h3>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Dish</th>
+                    <th>Restaurant</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Type</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-foods-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- Tab: Categories -->
+          <section class="card tab-panel" id="tab-categories" style="display: none;">
+            <h3 style="margin-bottom: 14px;" id="cat-form-heading">Add New Category</h3>
+            <form id="admin-cat-form" style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-subtle);">
+              <input type="hidden" id="edit-cat-id" value="" />
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label" for="cat-name">Category Name</label>
+                  <input class="input" id="cat-name" type="text" required minlength="2" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="cat-order">Display Order</label>
+                  <input class="input" id="cat-order" type="number" min="0" value="9" required />
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="cat-desc">Description</label>
+                <input class="input" id="cat-desc" type="text" placeholder="Short category summary..." />
+              </div>
+              <div style="display: flex; gap: 10px;">
+                <button class="btn btn-primary btn-sm" type="submit" id="cat-save-btn">Add Category</button>
+                <button class="btn btn-secondary btn-sm" type="button" id="cat-cancel-edit" style="display: none;">Cancel Edit</button>
+              </div>
+            </form>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Slug</th>
+                    <th>Description</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="admin-cats-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <div id="footer-mount"></div>
+  </div>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

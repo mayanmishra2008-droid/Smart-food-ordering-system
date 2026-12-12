@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — SmartBite | Smart Food Ordering and Route Optimization System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+  <style>
+    .auth-wrap {
+      max-width: 450px;
+      margin: 40px auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <div id="navbar-mount"></div>
+
+    <main class="section">
+      <div class="container">
+        <div class="card auth-wrap">
+          <div class="section-kicker">Welcome Back</div>
+          <h1 style="font-size: 1.75rem; margin-bottom: 6px;">Sign In to SmartBite</h1>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 20px;">
+            Access your saved PostgreSQL cart, order history, and live Haldwani delivery tracking.
+          </p>
+
+          <form id="login-form">
+            <div class="form-group">
+              <label class="form-label" for="login-email">Email Address</label>
+              <input class="input" id="login-email" type="email" required placeholder="you@example.com" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="login-password">Password</label>
+              <input class="input" id="login-password" type="password" required minlength="6" placeholder="Enter your password" />
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 8px;" id="login-submit-btn" type="submit">
+              Login with JWT →
+            </button>
+          </form>
+
+          <p style="text-align: center; margin-top: 18px; font-size: 0.9rem; color: var(--text-secondary);">
+            New to SmartBite? <a href="/register.html" style="color: var(--accent-orange); font-weight: 600;">Create an account</a>
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <div id="footer-mount"></div>
+  </div>
+
+  <script type="module" src="/js/auth.js"></script>
+</body>
+</html>
