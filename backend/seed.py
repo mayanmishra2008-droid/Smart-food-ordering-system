@@ -94,7 +94,7 @@ RESTAURANTS_DATA: List[Dict] = [
         "graph_node_id": "R1",
         "latitude": 29.2271,
         "longitude": 79.5309,
-        "image_url": "/assets/images/kumaoni.png",
+        "image_url": "/assets/images/kumaoni-thali.png",
     },
     {
         "name": "Pahadi Rasoi & Thali House",
@@ -107,7 +107,7 @@ RESTAURANTS_DATA: List[Dict] = [
         "graph_node_id": "R2",
         "latitude": 29.2183,
         "longitude": 79.5130,
-    "image_url": "/assets/images/kumaoni.png",
+        "image_url": "/assets/images/gahat-dal.png",
     },
     {
         "name": "Tikonia Tandoor & Biryani",
@@ -120,7 +120,7 @@ RESTAURANTS_DATA: List[Dict] = [
         "graph_node_id": "R1",
         "latitude": 29.2266,
         "longitude": 79.5301,
-        "image_url": "/assets/images/biryani.png",
+        "image_url": "/assets/images/hyderabadi-biryani.png",
     },
     {
         "name": "Naini Wok & Momos",
@@ -133,7 +133,7 @@ RESTAURANTS_DATA: List[Dict] = [
         "graph_node_id": "R3",
         "latitude": 29.2139,
         "longitude": 79.5190,
-        "image_url": "/assets/images/momos.png",
+        "image_url": "/assets/images/veg-momos.png",
     },
     {
         "name": "Haldwani Crust & Co.",
@@ -146,7 +146,7 @@ RESTAURANTS_DATA: List[Dict] = [
         "graph_node_id": "R2",
         "latitude": 29.2189,
         "longitude": 79.5122,
-        "image_url": "/assets/images/pizza-burgers.png",
+        "image_url": "/assets/images/margherita-pizza.png",
     },
     {
         "name": "Bhotia Burger Hub",
@@ -159,7 +159,7 @@ RESTAURANTS_DATA: List[Dict] = [
         "graph_node_id": "R1",
         "latitude": 29.2258,
         "longitude": 79.5240,
-        "image_url": "/assets/images/burger.png",
+        "image_url": "/assets/images/crispy-smash-burger.png",
     },
     {
         "name": "Kathgodam Hillside Cafe",
@@ -172,7 +172,7 @@ RESTAURANTS_DATA: List[Dict] = [
         "graph_node_id": "R4",
         "latitude": 29.2680,
         "longitude": 79.5450,
-        "image_url": "/assets/images/beverages.png",
+        "image_url": "/assets/images/chocolate-lava-cake.png",
     },
     {
         "name": "Heera Sweets & Desserts",
@@ -185,7 +185,7 @@ RESTAURANTS_DATA: List[Dict] = [
         "graph_node_id": "R3",
         "latitude": 29.2145,
         "longitude": 79.5198,
-        "image_url": "/assets/images/desserts.png",
+        "image_url": "/assets/images/bal-mithai.png",
     },
     {
         "name": "Mukhani Brew Bar",
@@ -198,7 +198,7 @@ RESTAURANTS_DATA: List[Dict] = [
         "graph_node_id": "R2",
         "latitude": 29.2179,
         "longitude": 79.5118,
-        "image_url": "/assets/images/beverages.png",
+        "image_url": "/assets/images/iced-cold-brew.png",
     },
     {
         "name": "Rampur Road Spice Kitchen",
@@ -211,7 +211,7 @@ RESTAURANTS_DATA: List[Dict] = [
         "graph_node_id": "R5",
         "latitude": 29.2035,
         "longitude": 79.5110,
-        "image_url": "/assets/images/north-indian.png",
+        "image_url": "/assets/images/butter-chicken-naan.png",
     },
     {
         "name": "Green Bowl Haldwani",
@@ -224,7 +224,7 @@ RESTAURANTS_DATA: List[Dict] = [
         "graph_node_id": "R3",
         "latitude": 29.2162,
         "longitude": 79.5215,
-        "image_url": "/assets/images/healthy.png",
+        "image_url": "/assets/images/quinoa-bowl.png",
     },
     {
         "name": "Doab Valley Chaap & Grill",
@@ -237,7 +237,7 @@ RESTAURANTS_DATA: List[Dict] = [
         "graph_node_id": "R5",
         "latitude": 29.2048,
         "longitude": 79.5125,
-        "image_url": "/assets/images/snacks.png",
+        "image_url": "/assets/images/malai-soya-chaap.png",
     },
 ]
 
@@ -254,7 +254,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.9,
         "prep_time_min": 20,
         "is_bestseller": True,
-        "image_url": "/assets/images/kumaoni.png",
+        "image_url": "/assets/images/bhatt-churkani.png",
     },
     {
         "restaurant": "Kumaon Darbar",
@@ -266,7 +266,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.9,
         "prep_time_min": 25,
         "is_bestseller": True,
-        "image_url": "/assets/images/kumaoni.png",
+        "image_url": "/assets/images/kumaoni-thali.png",
     },
     {
         "restaurant": "Kumaon Darbar",
@@ -278,7 +278,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.8,
         "prep_time_min": 30,
         "is_bestseller": False,
-        "image_url": "/assets/images/north-indian.png",
+        "image_url": "/assets/images/pahadi-mutton.png",
     },
     {
         "restaurant": "Pahadi Rasoi & Thali House",
@@ -290,7 +290,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.7,
         "prep_time_min": 18,
         "is_bestseller": False,
-        "image_url": "/assets/images/kumaoni.png",
+        "image_url": "/assets/images/kafuli-roti.png",
     },
     {
         "restaurant": "Pahadi Rasoi & Thali House",
@@ -302,7 +302,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.6,
         "prep_time_min": 18,
         "is_bestseller": False,
-        "image_url": "/assets/images/kumaoni.png",
+        "image_url": "/assets/images/gahat-dal.png",
     },
     # --- North Indian (6) ---
     {
@@ -315,7 +315,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.8,
         "prep_time_min": 25,
         "is_bestseller": True,
-        "image_url": "/assets/images/biryani.png",
+        "image_url": "/assets/images/hyderabadi-biryani.png",
     },
     {
         "restaurant": "Tikonia Tandoor & Biryani",
@@ -327,7 +327,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.8,
         "prep_time_min": 20,
         "is_bestseller": True,
-        "image_url": "/assets/images/north-indian.png",
+        "image_url": "/assets/images/paneer-makhani.png",
     },
     {
         "restaurant": "Tikonia Tandoor & Biryani",
@@ -339,7 +339,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.9,
         "prep_time_min": 25,
         "is_bestseller": False,
-        "image_url": "/assets/images/north-indian.png",
+        "image_url": "/assets/images/butter-chicken-naan.png",
     },
     {
         "restaurant": "Rampur Road Spice Kitchen",
@@ -351,7 +351,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.6,
         "prep_time_min": 18,
         "is_bestseller": False,
-        "image_url": "/assets/images/north-indian.png",
+        "image_url": "/assets/images/dal-makhani-rice.png",
     },
     {
         "restaurant": "Doab Valley Chaap & Grill",
@@ -363,7 +363,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.5,
         "prep_time_min": 18,
         "is_bestseller": False,
-        "image_url": "/assets/images/north-indian.png",
+        "image_url": "/assets/images/amritsari-kulcha.png",
     },
     {
         "restaurant": "Doab Valley Chaap & Grill",
@@ -375,7 +375,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.6,
         "prep_time_min": 18,
         "is_bestseller": False,
-        "image_url": "/assets/images/north-indian.png",
+        "image_url": "/assets/images/malai-soya-chaap.png",
     },
     # --- Chinese (5) ---
     {
@@ -388,7 +388,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.8,
         "prep_time_min": 14,
         "is_bestseller": True,
-        "image_url": "/assets/images/momos.png",
+        "image_url": "/assets/images/veg-momos.png",
     },
     {
         "restaurant": "Naini Wok & Momos",
@@ -400,7 +400,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.7,
         "prep_time_min": 16,
         "is_bestseller": False,
-        "image_url": "/assets/images/momos.png",
+        "image_url": "/assets/images/kurkure-momos.png",
     },
     {
         "restaurant": "Naini Wok & Momos",
@@ -412,7 +412,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.6,
         "prep_time_min": 15,
         "is_bestseller": False,
-        "image_url": "/assets/images/chinese.png",
+        "image_url": "/assets/images/hakka-noodles.png",
     },
     {
         "restaurant": "Rampur Road Spice Kitchen",
@@ -424,7 +424,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.7,
         "prep_time_min": 20,
         "is_bestseller": False,
-        "image_url": "/assets/images/chinese.png",
+        "image_url": "/assets/images/kung-pao-chicken.png",
     },
     {
         "restaurant": "Rampur Road Spice Kitchen",
@@ -436,7 +436,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.5,
         "prep_time_min": 18,
         "is_bestseller": False,
-        "image_url": "/assets/images/chinese.png",
+        "image_url": "/assets/images/chilli-paneer-rice.png",
     },
     # --- Pizza & Burgers (6) ---
     {
@@ -449,7 +449,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.8,
         "prep_time_min": 22,
         "is_bestseller": True,
-        "image_url": "/assets/images/pizza-burgers.png",
+        "image_url": "/assets/images/margherita-pizza.png",
     },
     {
         "restaurant": "Haldwani Crust & Co.",
@@ -461,7 +461,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.7,
         "prep_time_min": 22,
         "is_bestseller": False,
-        "image_url": "/assets/images/pizza-burgers.png",
+        "image_url": "/assets/images/farmhouse-pizza.png",
     },
     {
         "restaurant": "Haldwani Crust & Co.",
@@ -473,7 +473,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.8,
         "prep_time_min": 24,
         "is_bestseller": False,
-        "image_url": "/assets/images/pizza-burgers.png",
+        "image_url": "/assets/images/peri-peri-chicken-pizza.png",
     },
     {
         "restaurant": "Bhotia Burger Hub",
@@ -485,7 +485,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.7,
         "prep_time_min": 15,
         "is_bestseller": True,
-        "image_url": "/assets/images/burger.png",
+        "image_url": "/assets/images/crispy-smash-burger.png",
     },
     {
         "restaurant": "Bhotia Burger Hub",
@@ -497,7 +497,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.6,
         "prep_time_min": 14,
         "is_bestseller": False,
-        "image_url": "/assets/images/burger.png",
+        "image_url": "/assets/images/paneer-burger.png",
     },
     {
         "restaurant": "Bhotia Burger Hub",
@@ -509,7 +509,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.5,
         "prep_time_min": 12,
         "is_bestseller": False,
-        "image_url": "/assets/images/burger.png",
+        "image_url": "/assets/images/aloo-burger.png",
     },
     # --- Desserts (5) ---
     {
@@ -522,7 +522,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.9,
         "prep_time_min": 12,
         "is_bestseller": True,
-        "image_url": "/assets/images/desserts.png",
+        "image_url": "/assets/images/chocolate-lava-cake.png",
     },
     {
         "restaurant": "Kathgodam Hillside Cafe",
@@ -534,7 +534,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.7,
         "prep_time_min": 10,
         "is_bestseller": False,
-        "image_url": "/assets/images/desserts.png",
+        "image_url": "/assets/images/caramel-donuts.png",
     },
     {
         "restaurant": "Heera Sweets & Desserts",
@@ -546,7 +546,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.9,
         "prep_time_min": 8,
         "is_bestseller": False,
-        "image_url": "/assets/images/desserts.png",
+        "image_url": "/assets/images/bal-mithai.png",
     },
     {
         "restaurant": "Heera Sweets & Desserts",
@@ -558,7 +558,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.8,
         "prep_time_min": 10,
         "is_bestseller": False,
-        "image_url": "/assets/images/desserts.png",
+        "image_url": "/assets/images/gulab-jamun.png",
     },
     {
         "restaurant": "Kathgodam Hillside Cafe",
@@ -570,7 +570,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.7,
         "prep_time_min": 10,
         "is_bestseller": False,
-        "image_url": "/assets/images/desserts.png",
+        "image_url": "/assets/images/walnut-brownie.png",
     },
     # --- Beverages (5) ---
     {
@@ -583,7 +583,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.8,
         "prep_time_min": 8,
         "is_bestseller": False,
-        "image_url": "/assets/images/beverages.png",
+        "image_url": "/assets/images/iced-cold-brew.png",
     },
     {
         "restaurant": "Kathgodam Hillside Cafe",
@@ -595,7 +595,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.8,
         "prep_time_min": 10,
         "is_bestseller": False,
-        "image_url": "/assets/images/beverages.png",
+        "image_url": "/assets/images/masala-chai.png",
     },
     {
         "restaurant": "Mukhani Brew Bar",
@@ -607,7 +607,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.6,
         "prep_time_min": 8,
         "is_bestseller": False,
-        "image_url": "/assets/images/beverages.png",
+        "image_url": "/assets/images/mango-shake.png",
     },
     {
         "restaurant": "Green Bowl Haldwani",
@@ -619,7 +619,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.7,
         "prep_time_min": 7,
         "is_bestseller": False,
-        "image_url": "/assets/images/beverages.png",
+        "image_url": "/assets/images/buransh-cooler.png",
     },
     {
         "restaurant": "Kathgodam Hillside Cafe",
@@ -631,7 +631,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.7,
         "prep_time_min": 8,
         "is_bestseller": False,
-        "image_url": "/assets/images/beverages.png",
+        "image_url": "/assets/images/chocolate-shake.png",
     },
     # --- Snacks (4) ---
     {
@@ -644,7 +644,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.7,
         "prep_time_min": 14,
         "is_bestseller": False,
-        "image_url": "/assets/images/snacks.png",
+        "image_url": "/assets/images/aloo-gutke.png",
     },
     {
         "restaurant": "Heera Sweets & Desserts",
@@ -656,7 +656,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.8,
         "prep_time_min": 10,
         "is_bestseller": False,
-        "image_url": "/assets/images/snacks.png",
+        "image_url": "/assets/images/punjabi-samosa.png",
     },
     {
         "restaurant": "Bhotia Burger Hub",
@@ -668,7 +668,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.6,
         "prep_time_min": 12,
         "is_bestseller": False,
-        "image_url": "/assets/images/snacks.png",
+        "image_url": "/assets/images/peri-peri-fries.png",
     },
     {
         "restaurant": "Doab Valley Chaap & Grill",
@@ -680,7 +680,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.5,
         "prep_time_min": 15,
         "is_bestseller": False,
-        "image_url": "/assets/images/snacks.png",
+        "image_url": "/assets/images/paneer-kathi-roll.png",
     },
     # --- Healthy (4) ---
     {
@@ -693,7 +693,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.8,
         "prep_time_min": 14,
         "is_bestseller": False,
-        "image_url": "/assets/images/healthy.png",
+        "image_url": "/assets/images/quinoa-bowl.png",
     },
     {
         "restaurant": "Green Bowl Haldwani",
@@ -705,7 +705,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.8,
         "prep_time_min": 15,
         "is_bestseller": False,
-        "image_url": "/assets/images/healthy.png",
+        "image_url": "/assets/images/chicken-salad.png",
     },
     {
         "restaurant": "Green Bowl Haldwani",
@@ -717,7 +717,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.6,
         "prep_time_min": 12,
         "is_bestseller": False,
-        "image_url": "/assets/images/healthy.png",
+        "image_url": "/assets/images/paneer-salad.png",
     },
     {
         "restaurant": "Mukhani Brew Bar",
@@ -729,7 +729,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.7,
         "prep_time_min": 10,
         "is_bestseller": False,
-        "image_url": "/assets/images/healthy.png",
+        "image_url": "/assets/images/oatmeal-bowl.png",
     },
 ]
 
@@ -762,10 +762,14 @@ def ensure_tables_and_seed(db: Session) -> None:
             db.flush()
             rest_map[obj.name] = obj
     else:
+        rest_image_by_name = {r["name"]: r["image_url"] for r in RESTAURANTS_DATA}
         for obj in existing_rests:
             rest_map[obj.name] = obj
+            expected_img = rest_image_by_name.get(obj.name)
+            if expected_img and obj.image_url.startswith("/assets/images/") and obj.image_url != expected_img:
+                obj.image_url = expected_img
 
-    # 3. Seed Food Items
+    # 3. Seed Food Items (and sync dish-specific image paths on existing seeded rows)
     if db.query(FoodItem).count() == 0:
         for item in FOOD_ITEMS_DATA:
             restaurant_obj = rest_map.get(item["restaurant"])
@@ -787,6 +791,16 @@ def ensure_tables_and_seed(db: Session) -> None:
                     image_url=item["image_url"],
                 )
             )
+    else:
+        food_image_by_name = {f["name"]: f["image_url"] for f in FOOD_ITEMS_DATA}
+        for existing_food in db.query(FoodItem).all():
+            expected_img = food_image_by_name.get(existing_food.name)
+            if (
+                expected_img
+                and existing_food.image_url.startswith("/assets/images/")
+                and existing_food.image_url != expected_img
+            ):
+                existing_food.image_url = expected_img
 
     # 4. Seed Admin user strictly from environment variables (never hardcoded)
     if settings.admin_email and settings.admin_password:

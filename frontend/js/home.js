@@ -99,7 +99,7 @@ async function initHome() {
           (r) => `
             <article class="restaurant-card">
               <div class="restaurant-thumb">
-                <img src="${escapeHtml(r.image_url || "/assets/images/north-indian.png")}" alt="${escapeHtml(r.name)}" loading="lazy" />
+                <img src="${escapeHtml(r.image_url || "/assets/images/hero-food.png")}" alt="${escapeHtml(r.name)}" loading="lazy" />
                 <span class="badge-top-left">Node ${escapeHtml(r.graph_node_id)}</span>
                 <span class="badge-bestseller">★ ${Number(r.rating).toFixed(1)}</span>
               </div>

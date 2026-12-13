@@ -67,7 +67,7 @@ function renderCart(cart) {
     .map(
       (item) => `
         <div class="cart-item">
-          <img src="${escapeHtml(item.image_url || "/assets/images/north-indian.png")}" alt="${escapeHtml(item.name)}" />
+          <img src="${escapeHtml(item.image_url || "/assets/images/hero-food.png")}" alt="${escapeHtml(item.name)}" />
           <div>
             <h3 style="font-size: 1.04rem; font-weight: 700;">${escapeHtml(item.name)}</h3>
             <div style="font-size: 0.84rem; color: var(--accent-amber);">${escapeHtml(item.restaurant_name || "")}</div>

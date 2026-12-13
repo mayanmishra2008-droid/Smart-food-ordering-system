@@ -53,6 +53,16 @@ class TestSmartBiteAPI(unittest.IsolatedAsyncioTestCase):
 
         rests = (await self.client.get("/api/restaurants")).json()
         self.assertEqual(rests["data"]["count"], 12)
+        rest_imgs = [r["image_url"] for r in rests["data"]["restaurants"]]
+        self.assertEqual(len(set(rest_imgs)), 12)
+
+        foods = (await self.client.get("/api/foods")).json()["data"]["foods"]
+        self.assertEqual(len(foods), 40)
+        food_imgs = [f["image_url"] for f in foods]
+        self.assertEqual(len(set(food_imgs)), 40)
+        for img_path in set(rest_imgs + food_imgs):
+            img_res = await self.client.get(img_path)
+            self.assertEqual(img_res.status_code, 200, f"Missing image {img_path}")
 
     async def test_02_dsa_search_filter_sort_endpoints(self) -> None:
         search_res = (await self.client.get("/api/foods/search?q=kumaoni")).json()

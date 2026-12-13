@@ -358,7 +358,7 @@ export function renderFoodCardHtml(food, qtyInCart = 0) {
   return `
     <article class="food-card">
       <div class="food-thumb">
-        <img src="${escapeHtml(food.image_url || "/assets/images/north-indian.png")}" alt="${escapeHtml(food.name)}" loading="lazy" />
+        <img src="${escapeHtml(food.image_url || "/assets/images/hero-food.png")}" alt="${escapeHtml(food.name)}" loading="lazy" />
         <span class="badge-top-left">${escapeHtml(food.category_name)}</span>
         <span class="veg-indicator ${food.is_veg ? "" : "nonveg"}" title="${food.is_veg ? "Veg" : "Non-Veg"}"></span>
         ${food.is_bestseller ? '<span class="badge-bestseller">Bestseller</span>' : ""}

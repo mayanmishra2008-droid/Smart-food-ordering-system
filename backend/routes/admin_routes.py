@@ -183,6 +183,18 @@ def admin_list_foods(
     return api_ok({"foods": [serialize_food(f) for f in foods]})
 
 
+CATEGORY_FALLBACK_IMAGES = {
+    "kumaoni": "/assets/images/kumaoni-thali.png",
+    "north-indian": "/assets/images/paneer-makhani.png",
+    "chinese": "/assets/images/hakka-noodles.png",
+    "pizza-burgers": "/assets/images/margherita-pizza.png",
+    "desserts": "/assets/images/chocolate-lava-cake.png",
+    "beverages": "/assets/images/iced-cold-brew.png",
+    "snacks": "/assets/images/punjabi-samosa.png",
+    "healthy": "/assets/images/quinoa-bowl.png",
+}
+
+
 @router.post("/foods", status_code=status.HTTP_201_CREATED)
 def admin_create_food(
     body: FoodCreateRequest,
@@ -197,7 +209,9 @@ def admin_create_food(
             detail="Invalid restaurant_id or category_id.",
         )
 
-    image_url = body.image_url.strip() or f"/assets/images/{cat.slug}.png"
+    image_url = body.image_url.strip() or CATEGORY_FALLBACK_IMAGES.get(
+        cat.slug, "/assets/images/hero-food.png"
+    )
     food = FoodItem(
         restaurant_id=body.restaurant_id,
         category_id=body.category_id,
