@@ -254,7 +254,7 @@ FOOD_ITEMS_DATA: List[Dict] = [
         "rating": 4.9,
         "prep_time_min": 20,
         "is_bestseller": True,
-        "image_url": "/assets/images/bhatt-churkani.png",
+        "image_url": "/assets/images/bhatt-churkani-custom.png",
     },
     {
         "restaurant": "Kumaon Darbar",

@@ -10,6 +10,14 @@ export function formatINR(amount) {
   return `₹${Number(amount || 0).toFixed(0)}`;
 }
 
+export function assetUrl(url, fallback = "/assets/images/hero-food.png") {
+  const path = url || fallback;
+  if (path.startsWith("/assets/images/") && !path.includes("?")) {
+    return `${path}?v=4`;
+  }
+  return path;
+}
+
 export function escapeHtml(str) {
   return String(str ?? "")
     .replaceAll("&", "&amp;")
@@ -358,7 +366,7 @@ export function renderFoodCardHtml(food, qtyInCart = 0) {
   return `
     <article class="food-card">
       <div class="food-thumb">
-        <img src="${escapeHtml(food.image_url || "/assets/images/hero-food.png")}" alt="${escapeHtml(food.name)}" loading="lazy" />
+        <img src="${escapeHtml(assetUrl(food.image_url))}" alt="${escapeHtml(food.name)}" loading="lazy" />
         <span class="badge-top-left">${escapeHtml(food.category_name)}</span>
         <span class="veg-indicator ${food.is_veg ? "" : "nonveg"}" title="${food.is_veg ? "Veg" : "Non-Veg"}"></span>
         ${food.is_bestseller ? '<span class="badge-bestseller">Bestseller</span>' : ""}

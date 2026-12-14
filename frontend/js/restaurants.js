@@ -1,5 +1,5 @@
 import { apiRequest } from "./api.js";
-import { escapeHtml, initParticles, renderFooter, renderNavbar, showToast } from "./common.js";
+import { assetUrl, escapeHtml, initParticles, renderFooter, renderNavbar, showToast } from "./common.js";
 
 async function loadRestaurants(query = "") {
   const url = query.trim()
@@ -25,7 +25,7 @@ async function loadRestaurants(query = "") {
         (r) => `
           <article class="restaurant-card">
             <div class="restaurant-thumb">
-              <img src="${escapeHtml(r.image_url || "/assets/images/hero-food.png")}" alt="${escapeHtml(r.name)}" loading="lazy" />
+              <img src="${escapeHtml(assetUrl(r.image_url))}" alt="${escapeHtml(r.name)}" loading="lazy" />
               <span class="badge-top-left">Graph Hub ${escapeHtml(r.graph_node_id)}</span>
               <span class="badge-bestseller">★ ${Number(r.rating).toFixed(1)}</span>
             </div>
